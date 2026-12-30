@@ -1,0 +1,11 @@
+# Copy to .github/dependabot.yml
+# Opens a pull request each week when the actions you use have updates.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

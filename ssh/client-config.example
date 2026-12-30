@@ -1,0 +1,17 @@
+# SSH client settings for your own computer.
+# Copy the parts you need into ~/.ssh/config
+# "my-server", "203.0.113.10" and "deploy" are examples. Put in your own.
+
+Host my-server
+    HostName 203.0.113.10
+    User deploy
+    IdentityFile ~/.ssh/id_ed25519
+    # Offer only the key named above
+    IdentitiesOnly yes
+
+Host *
+    # Stop if a server's identity has changed, and ask about new servers
+    StrictHostKeyChecking ask
+    # Do not lend your keys to the servers you log in to
+    ForwardAgent no
+    HashKnownHosts yes
