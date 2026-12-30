@@ -18,7 +18,7 @@ This page explains the project's approach. It is not legal advice.
 
 The checks and guides use these tools. None of them is included here, and each
 has its own licence: OpenSSH, OpenSSL, nginx, OpenTofu and its AWS provider,
-Gitleaks, actionlint and ShellCheck.
+Gitleaks, actionlint, ShellCheck and Node.js.
 
 Product names belong to their owners. This project is not connected to, or
 approved by, Amazon Web Services, Anthropic, GitHub or any other company named
