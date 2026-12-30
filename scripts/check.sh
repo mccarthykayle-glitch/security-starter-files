@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Run every check. Needs OpenSSH server, nginx, OpenSSL, ShellCheck and Python,
-# plus the tools from install-tools.sh. It never touches AWS.
+# Run every check. Needs OpenSSH server, nginx, OpenSSL, ShellCheck, Python and
+# Node.js, plus the tools from install-tools.sh. It never touches AWS.
 # shellcheck disable=SC2317  # the functions below are called through start()
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -18,6 +18,11 @@ lint() {
 secrets() {
     gitleaks dir --no-banner --redact .
     if [[ -d .git ]]; then gitleaks git --no-banner --redact .; fi
+}
+app() {
+    node --test app/tests/*.test.js
+    # The app itself is left out, because it is full of examples of mistakes
+    node app/cli.js aws docs github scripts ssh tls .github ./*.md
 }
 aws_folder() {
     tofu -chdir="$1" init -input=false -backend=false -no-color >/dev/null
@@ -37,6 +42,7 @@ start() {
 }
 start lint lint
 start secrets secrets
+start app app
 start ssh ./scripts/test-ssh.sh
 start tls ./scripts/test-tls.sh
 start github-deploy-role aws_folder aws/github-deploy-role

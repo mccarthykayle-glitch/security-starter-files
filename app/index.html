@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>File checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Check files before you share them</h1>
+  <p>Finds passwords, personal details, and risky SSH, TLS, IAM and VPC settings. Your files stay on this device.</p>
+
+  <section id="drop" aria-label="Choose files">
+    <p>Drop files here, or</p>
+    <button type="button" id="pick-files">Choose files</button>
+    <button type="button" id="pick-folder" class="quiet">Choose a folder</button>
+    <input type="file" id="files" multiple hidden>
+    <input type="file" id="folder" webkitdirectory hidden>
+  </section>
+
+  <details>
+    <summary>Paste text</summary>
+    <label for="kind">What is it?</label>
+    <select id="kind">
+      <option value="pasted text">Something else</option>
+      <option value="sshd_config">SSH settings</option>
+      <option value="nginx.conf">Web server settings</option>
+      <option value="policy.json">AWS policy or template (JSON)</option>
+      <option value="template.yaml">AWS template or GitHub workflow (YAML)</option>
+      <option value="main.tf">Terraform</option>
+    </select>
+    <label for="text">Text to check</label>
+    <textarea id="text" rows="8" spellcheck="false" autocomplete="off"></textarea>
+    <button type="button" id="check-text">Check text</button>
+  </details>
+
+  <div id="summary" role="status"></div>
+  <button type="button" id="save" class="quiet" hidden>Download report</button>
+  <div id="results"></div>
+
+  <footer>
+    <p>This finds common mistakes. It does not look for viruses, and no results does not prove that a file is safe.</p>
+    <p><a href="https://github.com/mccarthykayle-glitch/security-starter-files">Source code</a>, Apache License 2.0</p>
+  </footer>
+</main>
+<script src="rules.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

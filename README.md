@@ -1,10 +1,11 @@
 # Security Starter Files
 
-Free, tested security settings for small projects, with plain-English steps.
-Copy what you need.
+A free file checker app and tested security settings for small projects, with
+plain-English steps. Use or copy what you need.
 
 | Folder | Use it to |
 | --- | --- |
+| [app](app) | Check your files for passwords, personal details and risky settings, in your browser |
 | [ssh](ssh) | Log in to a server with keys, not passwords |
 | [tls](tls) | Serve a website over HTTPS, and check that it is set up well |
 | [aws/github-deploy-role](aws/github-deploy-role) | Deploy from GitHub to AWS with no stored keys (IAM) |
@@ -27,7 +28,8 @@ points that you should fit to your own needs.
 
 [Every change](.github/workflows/check.yml) starts a real nginx and tests its
 HTTPS, loads the SSH settings into a real SSH server program, and runs the AWS
-files against a pretend AWS. The AWS files have not been applied to a live
+files against a pretend AWS. It also runs the file checker on examples of each
+mistake it looks for, and on this repository. The AWS files have not been applied to a live
 account by these tests. Run the same checks on Linux with:
 
 ```sh
